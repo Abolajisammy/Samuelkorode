@@ -23,14 +23,14 @@
         </ul>
 
         <div class="social-icons">
-            <a href="https://www.linkedin.com/in/samuel-korode-459b5424b?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.instagram.com/abolajisammy?stkn=MWN5NDUyZHBla2lhZQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://x.com/abolajisammy?s=11" target="_blank" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
-            <a href="https://github.com/Abolajisammy" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.upwork.com/freelancers/~01b46261e9707cd22a?companyReference=1553906785079644161&mp_source=share" target="_blank" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>
+            <a href="https://www.linkedin.com/in/samuel-korode-459b5424b?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/abolajisammy?stkn=MWN5NDUyZHBla2lhZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/abolajisammy?s=11" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+            <a href="https://github.com/Abolajisammy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.upwork.com/freelancers/~01b46261e9707cd22a?companyReference=1553906785079644161&mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>
         </div>
 
-        <div class="hamburger">
+        <div class="hamburger" aria-label="Toggle Menu">
             <i class="fas fa-bars"></i>
         </div>
     </nav>
@@ -49,22 +49,22 @@
             </div>
 
             <div class="play-button-container" style="display: none;">
-                <a href="#" class="play-button">
+                <a href="#" class="play-button" aria-label="Play Video">
                     <i class="fas fa-play"></i>
                 </a>
             </div>
         </div>
 
         <div class="slider-pagination">
-            <i class="fas fa-chevron-up"></i>
-            <span class="dot active-dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <i class="fas fa-chevron-down"></i>
+            <i class="fas fa-chevron-up" id="scroll-prev-section" title="Previous Section"></i>
+            <span class="dot active-dot" data-target="#home"></span>
+            <span class="dot" data-target="#about"></span>
+            <span class="dot" data-target="#experience"></span>
+            <span class="dot" data-target="#tech-stack"></span>
+            <span class="dot" data-target="#portfolio"></span>
+            <span class="dot" data-target="#testimonials"></span>
+            <span class="dot" data-target="#contact"></span>
+            <i class="fas fa-chevron-down" id="scroll-next-section" title="Next Section"></i>
         </div>
     </header>
 
@@ -146,6 +146,7 @@
             </div>
         </div>
     </section>
+
     <section id="experience" class="experience-section">
         <div class="exp-container">
             
@@ -158,7 +159,7 @@
             </div>
 
             <div class="carousel-wrapper">
-                <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn prev-btn" aria-label="Previous Experience"><i class="fas fa-chevron-left"></i></button>
                 
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
@@ -214,17 +215,18 @@
                     </ul>
                 </div>
 
-                <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                <button class="carousel-btn next-btn" aria-label="Next Experience"><i class="fas fa-chevron-right"></i></button>
             </div>
 
             <!-- Pagination Dots -->
             <div class="carousel-nav">
-                <button class="carousel-indicator current-indicator"></button>
-                <button class="carousel-indicator"></button>
+                <button class="carousel-indicator current-indicator" aria-label="Slide 1"></button>
+                <button class="carousel-indicator" aria-label="Slide 2"></button>
             </div>
 
         </div>
     </section>
+
     <section id="tech-stack" class="tech-stack-section">
         <h2 class="section-title text-center">Tech Stack</h2>
         
@@ -248,12 +250,13 @@
             </div>
         </div>
     </section>
+
     <section id="portfolio" class="projects-section">
         <div class="projects-container">
             
             <div class="projects-header">
                 <h2 class="section-title">Projects</h2>
-                <a href="#" class="view-more-link">
+                <a href="https://github.com/Abolajisammy" target="_blank" rel="noopener noreferrer" class="view-more-link">
                     View More Projects <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
@@ -261,21 +264,21 @@
             <div class="projects-carousel-wrapper">
                 
                 <div class="projects-track" id="projects-track">
-                    <a href="https://fountainofqi.com" class="project-card">
+                    <a href="https://fountainofqi.com" target="_blank" rel="noopener noreferrer" class="project-card">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/x8t20z3b37zjzmghgv7il/authentically-free.jpg?rlkey=fxzi6b0e34pwojoc3xasxn6ox&st=z2bd4tbh&raw=1" alt="Fountain of Qi Wellness">
                         </div>
                         <div class="project-meta">Web Design</div>
                         <h3 class="project-title">Fountain of Qi Wellness</h3>
                     </a>
-                    <a href="https://corefrontsolutions.com" class="project-card">
+                    <a href="https://corefrontsolutions.com" target="_blank" rel="noopener noreferrer" class="project-card">
                         <div class="project-img-wrapper">
-                            <img src="https://www.dropbox.com/scl/fi/h4mfdyfpnd7dxkvns9xe9/CEO_Esther.png?rlkey=sxcdgjcflf0rbctpo3eii72jb&st=sk0ubn0n&raw=1" alt="Coefront Solutions">
+                            <img src="https://www.dropbox.com/scl/fi/h4mfdyfpnd7dxkvns9xe9/CEO_Esther.png?rlkey=sxcdgjcflf0rbctpo3eii72jb&st=sk0ubn0n&raw=1" alt="Corefront Solutions">
                         </div>
                         <div class="project-meta">Web Design</div>
-                        <h3 class="project-title">Corefront solutions</h3>
+                        <h3 class="project-title">Corefront Solutions</h3>
                     </a>
-                    <a href="https://freeyourqi.systeme.io" class="project-card">
+                    <a href="https://freeyourqi.systeme.io" target="_blank" rel="noopener noreferrer" class="project-card">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/xbopnca3kw4on05q1j9qc/nicole-fountain-of-qi.jpg?rlkey=s8gv5id500e6xa69ty7ykfrsk&st=p3ftjqp9&raw=1" alt="Free your Qi">
                         </div>
@@ -283,7 +286,7 @@
                         <h3 class="project-title">Free your Qi</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/tb9ttgclu7egjd18iyrmy/Jellyroll-album-photo.jpg?rlkey=uht521m86dgurn57zw4zp78b8&st=luuximnc&raw=1" alt="Jelly Roll Website">
                         </div>
@@ -291,31 +294,31 @@
                         <h3 class="project-title">Jelly Roll Website</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
-                            <img src="https://www.dropbox.com/scl/fi/nv9pqwpi9jei2ufxl71x9/cat.png?rlkey=a2726q6147xqs3tdlso3sn50i&st=lgv0j6nx&raw=1" alt="wpg pets website">
+                            <img src="https://www.dropbox.com/scl/fi/nv9pqwpi9jei2ufxl71x9/cat.png?rlkey=a2726q6147xqs3tdlso3sn50i&st=lgv0j6nx&raw=1" alt="WPG Pets Website">
                         </div>
                         <div class="project-meta">Web Design</div>
                         <h3 class="project-title">WPG Pets Website</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
-                            <img src="https://www.dropbox.com/scl/fi/0qbkkywzf64ajlk14dmf9/dirt-plastic.jpg?rlkey=xl9nl9ai1dspl3svohs7ccrh9&st=du6mctsy&raw=1" alt="WRC Recycling website">
+                            <img src="https://www.dropbox.com/scl/fi/0qbkkywzf64ajlk14dmf9/dirt-plastic.jpg?rlkey=xl9nl9ai1dspl3svohs7ccrh9&st=du6mctsy&raw=1" alt="WRC Recycling Website">
                         </div>
                         <div class="project-meta">Web Design</div>
                         <h3 class="project-title">WRC Recycling Website</h3>
                     </a>
 
-                    <a href="https://sauelabolajikorode.vercel.app" class="project-card">
+                    <a href="https://sauelabolajikorode.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card">
                         <div class="project-img-wrapper">
-                            <img src="https://www.dropbox.com/scl/fi/1e8efqmx8ijjkbqaxw813/forms.jpg?rlkey=fy6ot8utifmxe252zur8337le&st=plj7zwvm&raw=1" alt="Portfolio">
+                            <img src="https://www.dropbox.com/scl/fi/1e8efqmx8ijjkbqaxw813/forms.jpg?rlkey=fy6ot8utifmxe252zur8337le&st=plj7zwvm&raw=1" alt="Portfolio - Sam">
                         </div>
                         <div class="project-meta">Web Design</div>
                         <h3 class="project-title">Portfolio - Sam</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/aewh96upsgrdp4njnff5a/wigs.jpg?rlkey=un47ecb60rywzaybg8l3uj4gt&st=fjuzaztc&raw=1" alt="Hair By Timmy Website">
                         </div>
@@ -323,7 +326,7 @@
                         <h3 class="project-title">Hair By Timmy Website</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/a9f8lp0ym58j7wit9gw11/hair-by-timmy.jpg?rlkey=7ebav3apnvmolvhyxebpsnyuu&st=lv25uft3&raw=1" alt="Lux Wig">
                         </div>
@@ -331,7 +334,7 @@
                         <h3 class="project-title">Lux Wig</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/8ihh5qktqofar3ez8gu0j/turkey.jpg?rlkey=seiv0pbj5wckt4jiy5lgk9fm8&st=rdi44bf7&raw=1" alt="African Meal Website">
                         </div>
@@ -339,7 +342,7 @@
                         <h3 class="project-title">African Meal Website</h3>
                     </a>
 
-                    <a href="" class="project-card">
+                    <a href="#portfolio" class="project-card no-link">
                         <div class="project-img-wrapper">
                             <img src="https://www.dropbox.com/scl/fi/3amv2a7oj11l4lskbgvd1/buy-sell.jpg?rlkey=z1yyn09bcyn8j0xrjvz2h9mnz&st=c1it1jpc&raw=1" alt="Komfort Klick Inc.">
                         </div>
@@ -352,6 +355,7 @@
 
         </div>
     </section>
+
     <section id="testimonials" class="testi-stats-section">
         
         <div class="testi-container">
@@ -360,19 +364,19 @@
                 <!-- Client 1 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/55ad2rimn6uf1qd62okgy/IMG_0239.JPG?rlkey=735co94o0hxy6f47i4sq501xs&st=v03yzxow&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/55ad2rimn6uf1qd62okgy/IMG_0239.JPG?rlkey=735co94o0hxy6f47i4sq501xs&st=v03yzxow&raw=1" alt="Nicole T.">
                     </div>
                     <div class="testi-info">
                         <h4>Nicole T.</h4>
                         <p class="testi-role">Fountain of Qi Wellness</p>
-                        <p class="testi-quote">"The email marketing infrastructure he architected using Systeme.io completely transformed our user engagement, he also built my FOuntain of Qi website and it was a delight working with him. Highly recommended!"</p>
+                        <p class="testi-quote">"The email marketing infrastructure he architected using Systeme.io completely transformed our user engagement, he also built my Fountain of Qi website and it was a delight working with him. Highly recommended!"</p>
                     </div>
                 </div>
 
                 <!-- Client 2 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/dh9xrtw5wk8dy1vls0oi5/Esther_Ayoade.jpg?rlkey=ybrxj2axkr80s81chogo7xu73&st=85ki3mxo&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/dh9xrtw5wk8dy1vls0oi5/Esther_Ayoade.jpg?rlkey=ybrxj2axkr80s81chogo7xu73&st=85ki3mxo&raw=1" alt="Esther A.">
                     </div>
                     <div class="testi-info">
                         <h4>Esther A.</h4>
@@ -380,9 +384,11 @@
                         <p class="testi-quote">"The email marketing infrastructure he architected using Systeme.io completely transformed our user engagement. Highly recommended!"</p>
                     </div>
                 </div>
+
+                <!-- Client 3 (Upwork) -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Upwork Client">
                     </div>
                     <div class="testi-info">
                         <h4>Upwork Client</h4>
@@ -391,10 +397,10 @@
                     </div>
                 </div>
 
-                <!-- Client 3 -->
+                <!-- Client 4 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Timmy A.">
                     </div>
                     <div class="testi-info">
                         <h4>Timmy A.</h4>
@@ -403,10 +409,10 @@
                     </div>
                 </div>
 
-                <!-- Client 4 -->
+                <!-- Client 5 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Chidera O.">
                     </div>
                     <div class="testi-info">
                         <h4>Chidera O.</h4>
@@ -415,10 +421,10 @@
                     </div>
                 </div>
 
-                <!-- Client 5 -->
+                <!-- Client 6 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Michael K.">
                     </div>
                     <div class="testi-info">
                         <h4>Michael K.</h4>
@@ -427,10 +433,10 @@
                     </div>
                 </div>
 
-                <!-- Client 6 -->
+                <!-- Client 7 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/jn6iae7ium7np8gz6xb0e/Profile_photo_placeholder-1.jpg?rlkey=db9dmgdwpm4e6jnpl2ln03njk&st=sjdr6m1o&raw=1" alt="Amina B.">
                     </div>
                     <div class="testi-info">
                         <h4>Amina B.</h4>
@@ -439,10 +445,10 @@
                     </div>
                 </div>
 
-                <!-- Client 7 -->
+                <!-- Client 8 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="David R.">
                     </div>
                     <div class="testi-info">
                         <h4>David R.</h4>
@@ -451,10 +457,10 @@
                     </div>
                 </div>
 
-                <!-- Client 8 -->
+                <!-- Client 9 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Ismail A.">
                     </div>
                     <div class="testi-info">
                         <h4>Ismail A.</h4>
@@ -463,10 +469,10 @@
                     </div>
                 </div>
 
-                <!-- Client 9 -->
+                <!-- Client 10 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Oluwatosin O.">
                     </div>
                     <div class="testi-info">
                         <h4>Oluwatosin O.</h4>
@@ -475,10 +481,10 @@
                     </div>
                 </div>
 
-                <!-- Client 10 -->
+                <!-- Client 11 -->
                 <div class="testi-card">
                     <div class="testi-img">
-                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Client">
+                        <img src="https://www.dropbox.com/scl/fi/0bi6zujtw9u8ihnj57jv6/Profile_photo_placeholder-2.jpg?rlkey=w15357vu07wp11lebk2cv87ju&st=71f25p2s&raw=1" alt="Daniel L.">
                     </div>
                     <div class="testi-info">
                         <h4>Daniel L.</h4>
@@ -490,10 +496,11 @@
             </div>
 
             <div class="testi-nav">
-                <!-- 10 dots -->
+                <!-- 11 dots matching the 11 testimonial cards -->
                 <span class="testi-dot active-dot"></span><span class="testi-dot"></span><span class="testi-dot"></span>
                 <span class="testi-dot"></span><span class="testi-dot"></span><span class="testi-dot"></span>
-                <span class="testi-dot"></span><span class="testi-dot"></span><span class="testi-dot"></span><span class="testi-dot"></span>
+                <span class="testi-dot"></span><span class="testi-dot"></span><span class="testi-dot"></span>
+                <span class="testi-dot"></span><span class="testi-dot"></span>
             </div>
         </div>
 
@@ -528,28 +535,29 @@
         </div>
 
     </section>
+
     <section id="contact" class="contact-section">
         <div class="contact-overlay"></div>
 
         <div class="contact-container">
             
-        <div class="contact-left">
-            <h2 class="contact-title">Contact</h2>
-            <p class="contact-subtext">Feel free to reach out for collaborations or just a friendly hello. I am always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
-            
-            <div class="contact-socials">
-                <a href="https://www.linkedin.com/in/samuel-korode-459b5424b?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.instagram.com/abolajisammy?stkn=MWN5NDUyZHBla2lhZQ%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://x.com/abolajisammy?s=11" target="_blank" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
-                <a href="https://github.com/Abolajisammy" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.upwork.com/freelancers/~01b46261e9707cd22a?companyReference=1553906785079644161&mp_source=share" target="_blank" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>     
-            </div>
+            <div class="contact-left">
+                <h2 class="contact-title">Contact</h2>
+                <p class="contact-subtext">Feel free to reach out for collaborations or just a friendly hello. I am always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
+                
+                <div class="contact-socials">
+                    <a href="https://www.linkedin.com/in/samuel-korode-459b5424b?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/abolajisammy?stkn=MWN5NDUyZHBla2lhZQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/abolajisammy?s=11" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                    <a href="https://github.com/Abolajisammy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.upwork.com/freelancers/~01b46261e9707cd22a?companyReference=1553906785079644161&mp_source=share" target="_blank" rel="noopener noreferrer" aria-label="Upwork"><i class="fa-brands fa-upwork"></i></a>     
+                </div>
 
-            <div class="contact-details">
-                <p class="contact-phone"><a href="tel:+2348130195761">08130195761</a></p>
-                <p class="contact-email"><a href="mailto:samuelabolaji1999@gmail.com">samuelabolaji1999@gmail.com</a></p>
+                <div class="contact-details">
+                    <p class="contact-phone"><a href="tel:+2348130195761">08130195761</a></p>
+                    <p class="contact-email"><a href="mailto:samuelabolaji1999@gmail.com">samuelabolaji1999@gmail.com</a></p>
+                </div>
             </div>
-        </div>
 
             <div class="contact-right">
                 <h3 class="form-heading">
@@ -559,19 +567,19 @@
                 <form class="contact-form" id="contact-form">
                     <div class="form-row">
                         <div class="input-group">
-                            <input type="text" id="name" required placeholder="Name *">
+                            <input type="text" id="name" name="name" required placeholder="Name *">
                         </div>
                         <div class="input-group">
-                            <input type="tel" id="phone" placeholder="Phone">
+                            <input type="tel" id="phone" name="phone" placeholder="Phone">
                         </div>
                     </div>
                     
                     <div class="form-row">
                         <div class="input-group">
-                            <input type="email" id="email" required placeholder="Email *">
+                            <input type="email" id="email" name="email" required placeholder="Email *">
                         </div>
                         <div class="input-group">
-                            <select id="budget">
+                            <select id="budget" name="budget">
                                 <option value="" disabled selected>Budget</option>
                                 <option value="<500">Less than $500</option>
                                 <option value="500-1k">$500 - $1,000</option>
@@ -583,7 +591,7 @@
 
                     <div class="form-row full-width">
                         <div class="input-group">
-                            <textarea id="message" required placeholder="Message" rows="1"></textarea>
+                            <textarea id="message" name="message" required placeholder="Message" rows="1"></textarea>
                         </div>
                     </div>
 
@@ -595,11 +603,6 @@
 
         </div>
     </section>
-
-
-
-
-
 
     <!-- Floating Footer Elements (Shared across sections globally) -->
     <div class="floating-elements dark-mode-elements">
