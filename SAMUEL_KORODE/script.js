@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     animateSkills();
 
 
-    // --- 5. Experience Carousel Logic (Fixed) ---
+    // --- 5. Experience Carousel Logic ---
     const track = document.querySelector('.carousel-track');
     const slides = track ? Array.from(track.children) : [];
     const nextButton = document.querySelector('.next-btn');
