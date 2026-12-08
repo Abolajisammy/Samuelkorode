@@ -1140,18 +1140,78 @@ a {
         width: 100%;
         text-align: right;
     }
+
+    .experience-section {
+        padding: 6rem 5% 4rem;
+        width: 100%;
+        overflow: hidden;
+    }
+    .exp-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
     .exp-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 1.5rem;
     }
+    .carousel-wrapper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 0;
+    }
+    .carousel-track-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+    .carousel-track {
+        display: flex;
+        align-items: flex-start;
+        width: 100%;
+        min-width: 0;
+    }
+    .carousel-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
     .exp-row {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        padding: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 0.6rem;
+        padding: 1.8rem 0;
+    }
+    .exp-details,
+    .exp-desc,
+    .exp-title,
+    .exp-desc p {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+    .exp-title {
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+    .exp-desc p {
+        font-size: 0.9rem;
+        line-height: 1.6;
     }
     .exp-logo { display: none; } 
     .carousel-btn { display: none; } 
+
     .tech-stack-section { padding: 6rem 5%; }
     .tech-circle {
         min-width: 100%;
