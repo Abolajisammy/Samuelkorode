@@ -123,73 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     animateSkills();
 
 
-    // --- 5. Experience Carousel Logic ---
-    const track = document.querySelector('.carousel-track');
-    const slides = track ? Array.from(track.children) : [];
-    const nextButton = document.querySelector('.next-btn');
-    const prevButton = document.querySelector('.prev-btn');
-    const dotsNav = document.querySelector('.carousel-nav');
-    const dots = dotsNav ? Array.from(dotsNav.children) : [];
-    let currentExpIndex = 0;
-
-    if (track && slides.length > 0) {
-        const goToExpSlide = (index) => {
-            if (index < 0) index = slides.length - 1;
-            if (index >= slides.length) index = 0;
-            currentExpIndex = index;
-
-            track.style.transform = `translateX(-${currentExpIndex * 100}%)`;
-
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('current-slide', i === currentExpIndex);
-            });
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('current-indicator', i === currentExpIndex);
-            });
-        };
-
-        goToExpSlide(0);
-
-        if (nextButton) {
-            nextButton.addEventListener('click', () => {
-                goToExpSlide(currentExpIndex + 1);
-            });
-        }
-
-        if (prevButton) {
-            prevButton.addEventListener('click', () => {
-                goToExpSlide(currentExpIndex - 1);
-            });
-        }
-
-        if (dotsNav) {
-            dotsNav.addEventListener('click', (e) => {
-                const targetDot = e.target.closest('button');
-                if (!targetDot) return;
-                const targetIndex = dots.findIndex(dot => dot === targetDot);
-                if (targetIndex !== -1) {
-                    goToExpSlide(targetIndex);
-                }
-            });
-        }
-
-        let touchStartX = 0;
-        track.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        track.addEventListener('touchend', (e) => {
-            const touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 40) {
-                goToExpSlide(diff > 0 ? currentExpIndex + 1 : currentExpIndex - 1);
-            }
-        }, { passive: true });
-    }
-
-
-    // --- 6. Projects Carousel Drag-to-Scroll ---
+    // --- 5. Projects Carousel Drag-to-Scroll ---
     const projectsTrack = document.getElementById('projects-track');
     let isDown = false;
     let hasDragged = false;
@@ -239,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // --- 7. Testimonial Center Active Class Logic ---
+    // --- 6. Testimonial Center Active Class Logic ---
     const testiTrack = document.getElementById('testi-track');
     const testiCards = document.querySelectorAll('.testi-card');
     const testiDots = document.querySelectorAll('.testi-dot');
@@ -294,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // --- 8. Random Number Counter Animation ---
+    // --- 7. Random Number Counter Animation ---
     const counters = document.querySelectorAll('.random-counter');
     const statsSection = document.querySelector('.stats-container');
     let animationStarted = false;
@@ -333,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     checkStatsVisibility();
 
 
-    // --- 9. Contact Form Logic ---
+    // --- 8. Contact Form Logic ---
     const contactForm = document.getElementById('contact-form');
     const messageInput = document.getElementById('message');
 
