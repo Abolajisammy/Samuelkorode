@@ -64,7 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Update Top Navbar Active Item
         navItems.forEach(li => {
             li.classList.remove('active');
             const href = li.querySelector('a')?.getAttribute('href');
@@ -73,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Update Hero Side Pagination Dots
         sliderDots.forEach((dot, index) => {
             dot.classList.toggle('active-dot', index === currentSectionIndex);
         });
@@ -82,9 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener('scroll', updateActiveSection);
     updateActiveSection();
 
-    // Make side pagination dots and chevrons interactive
     sliderDots.forEach((dot, index) => {
-        dot.style.cursor = 'pointer';
         dot.addEventListener('click', () => {
             const targetSelector = dot.getAttribute('data-target');
             const targetEl = targetSelector ? document.querySelector(targetSelector) : sections[index];
@@ -95,7 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (prevSectionBtn) {
-        prevSectionBtn.style.cursor = 'pointer';
         prevSectionBtn.addEventListener('click', () => {
             const targetIndex = Math.max(0, currentSectionIndex - 1);
             sections[targetIndex]?.scrollIntoView({ behavior: 'smooth' });
@@ -103,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (nextSectionBtn) {
-        nextSectionBtn.style.cursor = 'pointer';
         nextSectionBtn.addEventListener('click', () => {
             const targetIndex = Math.min(sections.length - 1, currentSectionIndex + 1);
             sections[targetIndex]?.scrollIntoView({ behavior: 'smooth' });
@@ -117,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const animateSkills = () => {
         skillBars.forEach(bar => {
             const barPosition = bar.getBoundingClientRect().top;
-            const screenPosition = window.innerHeight / 1.2;
+            const screenPosition = window.innerHeight / 1.15;
 
             if (barPosition < screenPosition) {
                 bar.style.opacity = '1';
@@ -129,83 +123,69 @@ document.addEventListener("DOMContentLoaded", () => {
     animateSkills();
 
 
-    // --- 5. Experience Carousel Logic ---
+    // --- 5. Experience Carousel Logic (Fixed) ---
     const track = document.querySelector('.carousel-track');
     const slides = track ? Array.from(track.children) : [];
     const nextButton = document.querySelector('.next-btn');
     const prevButton = document.querySelector('.prev-btn');
     const dotsNav = document.querySelector('.carousel-nav');
     const dots = dotsNav ? Array.from(dotsNav.children) : [];
+    let currentExpIndex = 0;
 
     if (track && slides.length > 0) {
-        const setSlidePositions = () => {
-            const slideWidth = slides[0].getBoundingClientRect().width;
-            slides.forEach((slide, index) => {
-                slide.style.left = slideWidth * index + 'px';
+        const goToExpSlide = (index) => {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+            currentExpIndex = index;
+
+            track.style.transform = `translateX(-${currentExpIndex * 100}%)`;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('current-slide', i === currentExpIndex);
             });
-            const currentSlide = track.querySelector('.current-slide') || slides[0];
-            track.style.transform = 'translateX(-' + currentSlide.style.left + ')';
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('current-indicator', i === currentExpIndex);
+            });
         };
 
-        setSlidePositions();
-
-        const moveToSlide = (currentSlide, targetSlide) => {
-            if (!targetSlide) return;
-            track.style.transform = 'translateX(-' + targetSlide.style.left + ')';
-            currentSlide.classList.remove('current-slide');
-            targetSlide.classList.add('current-slide');
-        };
-
-        const updateDots = (currentDot, targetDot) => {
-            if (!currentDot || !targetDot) return;
-            currentDot.classList.remove('current-indicator');
-            targetDot.classList.add('current-indicator');
-        };
+        goToExpSlide(0);
 
         if (nextButton) {
             nextButton.addEventListener('click', () => {
-                const currentSlide = track.querySelector('.current-slide');
-                const nextSlide = currentSlide?.nextElementSibling;
-                const currentDot = dotsNav?.querySelector('.current-indicator');
-                const nextDot = currentDot?.nextElementSibling;
-
-                if (nextSlide) {
-                    moveToSlide(currentSlide, nextSlide);
-                    updateDots(currentDot, nextDot);
-                }
+                goToExpSlide(currentExpIndex + 1);
             });
         }
 
         if (prevButton) {
             prevButton.addEventListener('click', () => {
-                const currentSlide = track.querySelector('.current-slide');
-                const prevSlide = currentSlide?.previousElementSibling;
-                const currentDot = dotsNav?.querySelector('.current-indicator');
-                const prevDot = currentDot?.previousElementSibling;
-
-                if (prevSlide) {
-                    moveToSlide(currentSlide, prevSlide);
-                    updateDots(currentDot, prevDot);
-                }
+                goToExpSlide(currentExpIndex - 1);
             });
         }
 
         if (dotsNav) {
-            dotsNav.addEventListener('click', e => {
+            dotsNav.addEventListener('click', (e) => {
                 const targetDot = e.target.closest('button');
                 if (!targetDot) return;
-
-                const currentSlide = track.querySelector('.current-slide');
-                const currentDot = dotsNav.querySelector('.current-indicator');
                 const targetIndex = dots.findIndex(dot => dot === targetDot);
-                const targetSlide = slides[targetIndex];
-
-                moveToSlide(currentSlide, targetSlide);
-                updateDots(currentDot, targetDot);
+                if (targetIndex !== -1) {
+                    goToExpSlide(targetIndex);
+                }
             });
         }
 
-        window.addEventListener('resize', setSlidePositions);
+        let touchStartX = 0;
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 40) {
+                goToExpSlide(diff > 0 ? currentExpIndex + 1 : currentExpIndex - 1);
+            }
+        }, { passive: true });
     }
 
 
@@ -249,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
             projectsTrack.scrollLeft = scrollLeft - walk;
         });
 
-        // Prevent accidental link navigation when dragging or clicking placeholder cards
         projectsTrack.querySelectorAll('.project-card').forEach(card => {
             card.addEventListener('click', (e) => {
                 if (hasDragged || card.classList.contains('no-link')) {
@@ -260,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // --- 7. Testimonial Center Active Class & Dot Click Logic ---
+    // --- 7. Testimonial Center Active Class Logic ---
     const testiTrack = document.getElementById('testi-track');
     const testiCards = document.querySelectorAll('.testi-card');
     const testiDots = document.querySelectorAll('.testi-dot');
@@ -275,7 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         };
 
-        // Center the first card initially after layout paints
         setTimeout(() => {
             scrollToCard(testiCards[0], 'auto');
             testiCards[0].classList.add('active-testi');
@@ -306,9 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (closestCard) closestCard.classList.add('active-testi');
         });
 
-        // Clickable testimonial pagination dots
         testiDots.forEach((dot, index) => {
-            dot.style.cursor = 'pointer';
             dot.addEventListener('click', () => {
                 if (testiCards[index]) {
                     scrollToCard(testiCards[index], 'smooth');
